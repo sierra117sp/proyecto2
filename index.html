@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShowFinder - Descubre Series y Películas</title>
+    <meta name="description" content="Descubre las mejores series y películas con información actualizada. Explora géneros, guarda favoritos y encuentra tu próximo contenido favorito.">
+    <meta property="og:title" content="ShowFinder - Descubre Series y Películas">
+    <meta property="og:description" content="Explora el mundo del entretenimiento con nuestra plataforma de descubrimiento de series y películas.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.tvmaze.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/functions.js" defer></script>
+</head>
+<body>
+    <header class="navigation" role="banner">
+        <nav class="nav-container" role="navigation" aria-label="Navegación principal">
+            <div class="nav-brand">
+                <h1 class="logo" data-testid="link-logo">
+                    <a href="#home" aria-label="Ir a inicio">ShowFinder</a>
+                </h1>
+            </div>
+            
+            <div class="nav-links">
+                <ul class="nav-list" role="menubar">
+                    <li role="none">
+                        <a href="#home" class="nav-link active" role="menuitem" data-testid="link-home">Inicio</a>
+                    </li>
+                    <li role="none">
+                        <a href="#shows" class="nav-link" role="menuitem" data-testid="link-shows">Series</a>
+                    </li>
+                    <li role="none">
+                        <a href="#movies" class="nav-link" role="menuitem" data-testid="link-movies">Películas</a>
+                    </li>
+                    <li role="none">
+                        <a href="#favorites" class="nav-link" role="menuitem" data-testid="link-favorites">Favoritos</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-search">
+                <form class="search-form" role="search" aria-label="Buscar contenido">
+                    <input 
+                        type="search" 
+                        placeholder="Buscar series y películas..."
+                        class="search-input"
+                        data-testid="input-search"
+                        aria-label="Campo de búsqueda"
+                    >
+                    <button type="submit" class="search-button" data-testid="button-search" aria-label="Buscar">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            
+            <button class="mobile-menu-toggle" data-testid="button-mobile-menu" aria-label="Menú móvil">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="main-content" role="main">
+        <section id="home" class="page active" aria-label="Página de inicio">
+            <section class="hero-section" aria-label="Serie destacada">
+                <div class="hero-background">
+                    <img src="" alt="" class="hero-image" data-testid="img-hero-background">
+                </div>
+                <div class="hero-content">
+                    <h2 class="hero-title" data-testid="text-featured-title">Cargando contenido destacado...</h2>
+                    <p class="hero-description" data-testid="text-featured-summary">Explorando el mejor contenido disponible</p>
+                    <div class="hero-metadata">
+                        <span class="rating-badge" data-testid="text-hero-rating">N/A</span>
+                        <span class="year-badge" data-testid="text-hero-year">N/A</span>
+                        <span class="status-badge" data-testid="text-hero-status">N/A</span>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-testid="button-play-hero">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5,3 19,12 5,21"></polygon>
+                            </svg>
+                            Ver Ahora
+                        </button>
+                        <button class="btn btn-secondary" data-testid="button-info-hero">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Más Info
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" aria-label="Series populares">
+                <div class="section-header">
+                    <h3 class="section-title">Series Populares</h3>
+                    <button class="view-all-btn" data-testid="button-view-all-popular">
+                        Ver Todo
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="loading-grid" data-testid="loading-popular">
+                    <div class="loading-card"></div>
+                    <div class="loading-card"></div>
+                    <div class="loading-card"></div>
+                    <div class="loading-card"></div>
+                    <div class="loading-card"></div>
+                    <div class="loading-card"></div>
+                </div>
+                <div class="shows-grid hidden" data-testid="grid-popular-shows"></div>
+            </section>
+
+            <section class="content-section trending-section" aria-label="Series en tendencia">
+                <div class="section-header">
+                    <h3 class="section-title">Tendencias de la Semana</h3>
+                    <button class="view-all-btn" data-testid="button-view-all-trending">
+                        Ver Todo
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="loading-grid trending-loading" data-testid="loading-trending">
+                    <div class="loading-card-list"></div>
+                    <div class="loading-card-list"></div>
+                    <div class="loading-card-list"></div>
+                </div>
+                <div class="shows-grid-list hidden" data-testid="grid-trending-shows"></div>
+            </section>
+
+            <section class="content-section" aria-label="Explorar por género">
+                <h3 class="section-title">Explorar por Género</h3>
+                <div class="genres-grid" data-testid="grid-genres">
+                    <div class="genre-card" data-genre="Drama" data-testid="button-genre-drama">
+                        <svg class="genre-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                        <h4 class="genre-name">Drama</h4>
+                        <p class="genre-count">1,247 series</p>
+                    </div>
+                    <div class="genre-card" data-genre="Comedy" data-testid="button-genre-comedy">
+                        <svg class="genre-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                        <h4 class="genre-name">Comedia</h4>
+                        <p class="genre-count">892 series</p>
+                    </div>
+                    <div class="genre-card" data-genre="Science-Fiction" data-testid="button-genre-science-fiction">
+                        <svg class="genre-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                            <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                        </svg>
+                        <h4 class="genre-name">Ciencia Ficción</h4>
+                        <p class="genre-count">456 series</p>
+                    </div>
+                    <div class="genre-card" data-genre="Action" data-testid="button-genre-action">
+                        <svg class="genre-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"></polygon>
+                        </svg>
+                        <h4 class="genre-name">Acción</h4>
+                        <p class="genre-count">673 series</p>
+                    </div>
+                    <div class="genre-card" data-genre="Horror" data-testid="button-genre-horror">
+                        <svg class="genre-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <circle cx="12" cy="12" r="4"></circle>
+                        </svg>
+                        <h4 class="genre-name">Terror</h4>
+                        <p class="genre-count">234 series</p>
+                    </div>
+                    <div class="genre-card" data-genre="Mystery" data-testid="button-genre-mystery">
+                        <svg class="genre-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                        <h4 class="genre-name">Misterio</h4>
+                        <p class="genre-count">387 series</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section id="shows" class="page" aria-label="Página de series">
+            <div class="page-header">
+                <h1 class="page-title" data-testid="text-page-title">Todas las Series</h1>
+                <div class="page-controls">
+                    <input 
+                        type="search" 
+                        placeholder="Buscar series..."
+                        class="search-input-page"
+                        data-testid="input-search-shows"
+                        aria-label="Buscar series"
+                    >
+                    <select class="genre-select" data-testid="select-genre" aria-label="Filtrar por género">
+                        <option value="">Todos los géneros</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Comedy">Comedia</option>
+                        <option value="Action">Acción</option>
+                        <option value="Science-Fiction">Ciencia Ficción</option>
+                        <option value="Horror">Terror</option>
+                        <option value="Thriller">Thriller</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Crime">Crimen</option>
+                        <option value="Adventure">Aventura</option>
+                        <option value="Fantasy">Fantasía</option>
+                        <option value="Mystery">Misterio</option>
+                        <option value="Family">Familiar</option>
+                    </select>
+                    <button class="btn btn-outline clear-filters hidden" data-testid="button-clear-filters">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+            
+            <div class="loading-spinner hidden" data-testid="loading-shows">
+                <div class="spinner"></div>
+            </div>
+            
+            <div class="shows-grid" data-testid="grid-shows-results"></div>
+            
+            <div class="empty-state hidden" data-testid="text-empty-results">
+                <p class="empty-message">No se encontraron resultados</p>
+                <button class="btn btn-outline" data-testid="button-clear-search">Ver todas las series</button>
+            </div>
+        </section>
+
+        <section id="movies" class="page" aria-label="Página de películas">
+            <div class="page-header">
+                <h1 class="page-title" data-testid="text-page-title">Películas y Series Limitadas</h1>
+                <div class="page-controls">
+                    <input 
+                        type="search" 
+                        placeholder="Buscar películas..."
+                        class="search-input-page"
+                        data-testid="input-search-movies"
+                        aria-label="Buscar películas"
+                    >
+                    <button class="btn btn-outline clear-movies hidden" data-testid="button-clear-search">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+            
+            <div class="loading-spinner hidden" data-testid="loading-movies">
+                <div class="spinner"></div>
+            </div>
+            
+            <div class="shows-grid" data-testid="grid-movies-results"></div>
+            
+            <div class="empty-state hidden" data-testid="text-empty-results">
+                <p class="empty-message">No se encontraron películas</p>
+                <p class="empty-note">Nota: TVMaze API se especializa en series de TV. El contenido de películas puede ser limitado.</p>
+                <button class="btn btn-outline" data-testid="button-clear-search-2">Ver todo el contenido</button>
+            </div>
+        </section>
+
+        <section id="favorites" class="page" aria-label="Página de favoritos">
+            <div class="page-header">
+                <h1 class="page-title" data-testid="text-page-title">Mis Favoritos</h1>
+                <button class="btn btn-destructive clear-all-favorites" data-testid="button-clear-all-favorites">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3,6 5,6 21,6"></polyline>
+                        <path d="M19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                    </svg>
+                    Limpiar Todo
+                </button>
+            </div>
+            
+            <div class="favorites-grid" data-testid="grid-favorites"></div>
+            
+            <div class="empty-favorites" data-testid="empty-favorites">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <h2 class="empty-title">No tienes favoritos aún</h2>
+                <p class="empty-description">Explora series y películas, y agrégalas a tus favoritos para verlas aquí.</p>
+                <div class="empty-actions">
+                    <button class="btn btn-primary" data-testid="button-browse-shows">Explorar Series</button>
+                    <button class="btn btn-outline" data-testid="button-browse-movies">Explorar Películas</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay hidden" data-testid="modal-show-detail" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img src="" alt="" class="modal-background">
+                <button class="modal-close" data-testid="button-close-modal" aria-label="Cerrar modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-poster">
+                    <img src="" alt="" class="poster-image" data-testid="img-modal-poster">
+                </div>
+                <div class="modal-info">
+                    <h2 class="modal-title" id="modal-title" data-testid="text-modal-title">Título del Show</h2>
+                    <div class="modal-metadata">
+                        <span class="rating-badge" data-testid="text-modal-rating">N/A</span>
+                        <span class="year-badge" data-testid="text-modal-year">N/A</span>
+                        <span class="status-badge" data-testid="text-modal-status">N/A</span>
+                    </div>
+                    <p class="modal-summary" data-testid="text-modal-summary">Resumen del show</p>
+                    <div class="modal-details">
+                        <div class="detail-section">
+                            <h4 class="detail-title">Géneros</h4>
+                            <div class="genres-list" data-testid="list-modal-genres"></div>
+                        </div>
+                        <div class="detail-section">
+                            <h4 class="detail-title">Red de Transmisión</h4>
+                            <div class="network-info" data-testid="text-modal-network"></div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" data-testid="button-play-modal">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5,3 19,12 5,21"></polygon>
+                            </svg>
+                            Ver Ahora
+                        </button>
+                        <button class="btn btn-secondary favorite-btn" data-testid="button-toggle-favorite-modal">
+                            <svg class="btn-icon heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                            <span class="favorite-text">Agregar a Favoritos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay hidden" data-testid="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner large"></div>
+            <p class="loading-message">Cargando contenido...</p>
+        </div>
+    </div>
+
+    <div class="error-toast hidden" data-testid="error-toast" role="alert" aria-live="assertive">
+        <div class="toast-content">
+            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span class="toast-message">Error message</span>
+            <button class="toast-close" data-testid="button-dismiss-error" aria-label="Cerrar notificación">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3 class="footer-title">ShowFinder</h3>
+                    <p class="footer-description">
+                        Descubre las mejores series y películas con información actualizada desde TVMaze API.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Explorar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#shows" class="footer-link">Series Populares</a></li>
+                        <li><a href="#movies" class="footer-link">Películas</a></li>
+                        <li><a href="#favorites" class="footer-link">Favoritos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Cuenta</h4>
+                    <ul class="footer-links">
+                        <li><a href="#favorites" class="footer-link">Mi Lista</a></li>
+                        <li><a href="#favorites" class="footer-link">Favoritos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Soporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Centro de Ayuda</a></li>
+                        <li><a href="#" class="footer-link">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShowFinder. Todos los derechos reservados. Datos proporcionados por TVMaze API.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
